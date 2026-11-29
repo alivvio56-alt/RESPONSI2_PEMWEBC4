@@ -13,6 +13,7 @@ type Laboratorium struct {
 	Lokasi          string         `gorm:"size:150" json:"lokasi"`
 	PenanggungJawab string         `gorm:"size:100" json:"penanggung_jawab"`
 	Keterangan      string         `gorm:"size:255" json:"keterangan"`
+	Barang          []Barang       `json:"barang,omitempty"`
 	CreatedAt       time.Time      `json:"dibuat_pada"`
 	UpdatedAt       time.Time      `json:"diubah_pada"`
 	DeletedAt       gorm.DeletedAt `gorm:"index" json:"-"`

@@ -120,6 +120,10 @@ func HapusLaboratorium(c fiber.Ctx) error {
 		return galatTidakDitemukan(err, "Laboratorium tidak ditemukan")
 	}
 
+	if repository.HitungBarangDiLaboratorium(lab.ID) > 0 {
+		return GalatField(c, "laboratorium_id", "Laboratorium masih memiliki barang")
+	}
+
 	if err := repository.HapusLaboratorium(&lab); err != nil {
 		return err
 	}
