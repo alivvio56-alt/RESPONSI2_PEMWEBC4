@@ -1,5 +1,7 @@
 # Inventaris Laboratorium
 
+https://cc4.athafa.cloud
+
 Aplikasi web untuk mencatat laboratorium, barang inventaris di setiap laboratorium, dan peminjaman barang oleh mahasiswa. Admin (laboran) mengelola data laboratorium dan barang serta menyetujui, menolak, dan mencatat pengembalian peminjaman. Mahasiswa dapat melihat inventaris dan mengajukan peminjaman. Stok barang berkurang otomatis saat peminjaman disetujui dan bertambah lagi saat barang dikembalikan.
 
 Responsi Praktikum Pemrograman Web II, Teknik Komputer Universitas Jenderal Soedirman.
@@ -8,7 +10,7 @@ Responsi Praktikum Pemrograman Web II, Teknik Komputer Universitas Jenderal Soed
 
 | Nama | NIM | Job desk | Endpoint atau halaman yang dikerjakan |
 |---|---|---|---|
-| Anggota 1 | H1H0240xx | Fondasi proyek (config, error handler global, format respons, validasi), autentikasi JWT dan middleware role, CRUD Laboratorium | `/api/auth/*`, `/api/laboratorium`, halaman `login.html`, `registrasi.html`, `laboratorium.html` |
+| Ardhis Alicio Rajendra | H1H024031 | Fondasi proyek (config, error handler global, format respons, validasi), autentikasi JWT dan middleware role, CRUD Laboratorium | `/api/auth/*`, `/api/laboratorium`, halaman `login.html`, `registrasi.html`, `laboratorium.html` |
 | Anggota 2 | H1H0240xx | CRUD Barang (pagination, pencarian, filter, Preload Laboratorium), integrasi frontend (klien API, proteksi halaman, redirect 401, helper UI) | `/api/barang`, halaman `barang.html`, `index.html`, `js/api.js`, `js/ui.js`, `css/style.css` |
 | Anggota 3 | H1H0240xx | CRUD Peminjaman (service stok dan transisi status), deployment (Dockerfile, CORS dan PORT produksi, CI), dokumentasi OpenAPI | `/api/peminjaman`, halaman `peminjaman.html`, `Dockerfile`, `openapi.yaml`, `js/config.js` |
 
