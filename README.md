@@ -12,7 +12,7 @@ Responsi Praktikum Pemrograman Web II, Teknik Komputer Universitas Jenderal Soed
 |---|---|---|---|
 | Ardhis Alivio Rajendra | H1H024031 | Fondasi proyek (config, error handler global, format respons, validasi), autentikasi JWT dan middleware role, CRUD Laboratorium | `/api/auth/*`, `/api/laboratorium`, halaman `login.html`, `registrasi.html`, `laboratorium.html` |
 | Anggota 2 | H1H0240xx | CRUD Barang (pagination, pencarian, filter, Preload Laboratorium), integrasi frontend (klien API, proteksi halaman, redirect 401, helper UI) | `/api/barang`, halaman `barang.html`, `index.html`, `js/api.js`, `js/ui.js`, `css/style.css` |
-| Ibnu Abbas | H1H024038 | CRUD Peminjaman (service stok dan transisi status), deployment (Dockerfile, CORS dan PORT produksi, CI), dokumentasi OpenAPI | `/api/peminjaman`, halaman `peminjaman.html`, `Dockerfile`, `openapi.yaml`, `js/config.js` |
+| Anggota 3 | H1H0240xx | CRUD Peminjaman (service stok dan transisi status), deployment (Dockerfile, CORS dan PORT produksi, CI), dokumentasi OpenAPI | `/api/peminjaman`, halaman `peminjaman.html`, `Dockerfile`, `openapi.yaml`, `js/config.js` |
 
 Rincian berkas milik setiap anggota [PEMBAGIAN_TUGAS.md](PEMBAGIAN_TUGAS.md).
 
@@ -170,17 +170,6 @@ Status code yang dipakai: 200, 201, 400 (body/ID salah), 401 (belum login/token 
 2. Di Vercel, buat project baru dari repo dengan **Root Directory** `frontend`, framework **Other**, tanpa build command.
 3. Salin domain Vercel ke `CORS_ORIGINS` di Railway, lalu redeploy backend.
 
-### Daftar Periksa Sebelum Mengumpulkan
-
-- [ ] `GET /api/status` menjawab 200 dari URL produksi.
-- [ ] Frontend memanggil URL API produksi, bukan localhost.
-- [ ] CORS mengizinkan domain frontend produksi.
-- [ ] Frontend dan backend memakai HTTPS.
-- [ ] Tabel terbentuk di MySQL produksi (migrasi berjalan).
-- [ ] `JWT_SECRET` acak dan panjang.
-- [ ] Registrasi, login, tiga CRUD, dan penolakan role (403) sudah diuji dari URL produksi, termasuk di jendela incognito.
-- [ ] Refresh `barang.html` atau `/barang` tidak menghasilkan 404.
 
 ## Video Presentasi
-
-https://youtu.be/GANTI
+https://youtu.be/X2ysmhr5xvg?si=_LCgGKFr81Nn9i-d
