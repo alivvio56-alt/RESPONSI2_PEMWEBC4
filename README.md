@@ -170,17 +170,6 @@ Status code yang dipakai: 200, 201, 400 (body/ID salah), 401 (belum login/token 
 2. Di Vercel, buat project baru dari repo dengan **Root Directory** `frontend`, framework **Other**, tanpa build command.
 3. Salin domain Vercel ke `CORS_ORIGINS` di Railway, lalu redeploy backend.
 
-### Daftar Periksa Sebelum Mengumpulkan
-
-- [ ] `GET /api/status` menjawab 200 dari URL produksi.
-- [ ] Frontend memanggil URL API produksi, bukan localhost.
-- [ ] CORS mengizinkan domain frontend produksi.
-- [ ] Frontend dan backend memakai HTTPS.
-- [ ] Tabel terbentuk di MySQL produksi (migrasi berjalan).
-- [ ] `JWT_SECRET` acak dan panjang.
-- [ ] Registrasi, login, tiga CRUD, dan penolakan role (403) sudah diuji dari URL produksi, termasuk di jendela incognito.
-- [ ] Refresh `barang.html` atau `/barang` tidak menghasilkan 404.
 
 ## Video Presentasi
-
-https://youtu.be/GANTI
+https://youtu.be/X2ysmhr5xvg?si=_LCgGKFr81Nn9i-d
