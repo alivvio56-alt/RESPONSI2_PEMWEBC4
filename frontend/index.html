@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Inventaris Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main>
+    <div class="kartu">
+      <h1 id="sapaan">Selamat datang</h1>
+      <p>Aplikasi pencatatan inventaris laboratorium dan peminjaman barang.</p>
+      <dl class="detail" id="profil"><dd>Memuat profil...</dd></dl>
+    </div>
+
+    <div class="ringkasan">
+      <a class="kartu" href="laboratorium.html"><div>Laboratorium</div><div class="angka" id="total-lab">…</div></a>
+      <a class="kartu" href="barang.html"><div>Jenis Barang</div><div class="angka" id="total-barang">…</div></a>
+      <a class="kartu" href="peminjaman.html"><div id="label-pinjam">Peminjaman</div><div class="angka" id="total-pinjam">…</div></a>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (async () => {
+      const pengguna = await wajibLogin('beranda')
+      if (!pengguna) return
+
+      document.getElementById('sapaan').textContent = `Selamat datang, ${pengguna.nama}`
+      document.getElementById('profil').innerHTML = `
+        <dt>Email</dt><dd>${esc(pengguna.email)}</dd>
+        <dt>Role</dt><dd>${esc(pengguna.peran)}</dd>
+        <dt>Terdaftar</dt><dd>${formatTanggal(pengguna.dibuat_pada)}</dd>`
+
+      if (pengguna.peran !== 'admin') {
+        document.getElementById('label-pinjam').textContent = 'Peminjaman Saya'
+      }
+
+      const hitung = async (jalur, id) => {
+        try {
+          const hasil = await api.get(jalur, { per_halaman: 1 })
+          document.getElementById(id).textContent = hasil.meta.total
+        } catch (e) {
+          document.getElementById(id).textContent = '-'
+        }
+      }
+
+      hitung('/laboratorium', 'total-lab')
+      hitung('/barang', 'total-barang')
+      hitung('/peminjaman', 'total-pinjam')
+    })()
+  </script>
+</body>
+</html>

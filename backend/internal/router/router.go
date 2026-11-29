@@ -18,4 +18,5 @@ func Daftarkan(app *fiber.App) {
 
 	rutePengguna(api)
 	ruteLaboratorium(api)
+	ruteBarang(api)
 }

@@ -12,6 +12,7 @@ func Migrasi() {
 	err := DB.AutoMigrate(
 		&model.Pengguna{},
 		&model.Laboratorium{},
+		&model.Barang{},
 	)
 	if err != nil {
 		log.Fatal("Gagal menjalankan migrasi: ", err)

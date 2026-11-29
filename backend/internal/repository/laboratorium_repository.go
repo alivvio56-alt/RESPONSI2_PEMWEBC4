@@ -36,9 +36,18 @@ func AmbilLaboratorium(filter FilterLaboratorium) ([]model.Laboratorium, int64, 
 func AmbilLaboratoriumPerId(id uint) (model.Laboratorium, error) {
 	var lab model.Laboratorium
 
-	err := config.DB.First(&lab, id).Error
+	err := config.DB.Preload("Barang").First(&lab, id).Error
 
 	return lab, err
+}
+
+// HitungBarangDiLaboratorium menghitung jumlah barang aktif (bukan soft delete) di satu laboratorium.
+func HitungBarangDiLaboratorium(laboratoriumID uint) int64 {
+	var jumlah int64
+
+	config.DB.Model(&model.Barang{}).Where("laboratorium_id = ?", laboratoriumID).Count(&jumlah)
+
+	return jumlah
 }
 
 func LaboratoriumAda(id uint) bool {
