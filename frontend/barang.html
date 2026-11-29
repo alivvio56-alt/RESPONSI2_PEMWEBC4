@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barang - Inventaris Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main>
+    <div class="kartu">
+      <h1>Data Barang Inventaris</h1>
+
+      <div class="toolbar">
+        <input type="search" id="cari" placeholder="Cari nama, kode, merek...">
+        <select id="filter-lab"><option value="">Semua laboratorium</option></select>
+        <select id="filter-kondisi">
+          <option value="">Semua kondisi</option>
+          <option value="baik">Baik</option>
+          <option value="rusak_ringan">Rusak ringan</option>
+          <option value="rusak_berat">Rusak berat</option>
+        </select>
+        <span class="spasi"></span>
+        <button type="button" class="utama hanya-admin" id="tombol-tambah">+ Tambah Barang</button>
+      </div>
+
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Laboratorium</th><th>Stok</th><th>Kondisi</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+      <div class="paginasi" id="paginasi"></div>
+    </div>
+  </main>
+
+  <dialog id="dialog-form">
+    <form id="form-barang" class="isi" novalidate>
+      <h2 id="judul-form">Tambah Barang</h2>
+      <div id="pesan-form"></div>
+      <div class="grid-2">
+        <div class="baris-form">
+          <label for="kode">Kode Barang</label>
+          <input id="kode" name="kode" placeholder="BRG-001">
+          <div class="galat-field"></div>
+        </div>
+        <div class="baris-form">
+          <label for="nama">Nama Barang</label>
+          <input id="nama" name="nama" placeholder="Router Mikrotik">
+          <div class="galat-field"></div>
+        </div>
+        <div class="baris-form">
+          <label for="laboratorium_id">Laboratorium</label>
+          <select id="laboratorium_id" name="laboratorium_id" data-angka>
+            <option value="">Pilih laboratorium</option>
+          </select>
+          <div class="galat-field"></div>
+        </div>
+        <div class="baris-form">
+          <label for="kategori">Kategori</label>
+          <input id="kategori" name="kategori" placeholder="Jaringan" list="daftar-kategori">
+          <datalist id="daftar-kategori">
+            <option value="Komputer"><option value="Jaringan"><option value="Elektronika">
+            <option value="Alat Ukur"><option value="Furnitur">
+          </datalist>
+          <div class="galat-field"></div>
+        </div>
+        <div class="baris-form">
+          <label for="merek">Merek</label>
+          <input id="merek" name="merek">
+          <div class="galat-field"></div>
+        </div>
+        <div class="baris-form">
+          <label for="jumlah">Jumlah Stok</label>
+          <input id="jumlah" name="jumlah" type="number" min="0" value="0">
+          <div class="galat-field"></div>
+        </div>
+      </div>
+      <div class="baris-form">
+        <label for="kondisi">Kondisi</label>
+        <select id="kondisi" name="kondisi">
+          <option value="baik">Baik</option>
+          <option value="rusak_ringan">Rusak ringan</option>
+          <option value="rusak_berat">Rusak berat</option>
+        </select>
+        <div class="galat-field"></div>
+      </div>
+      <div class="baris-form">
+        <label for="keterangan">Keterangan</label>
+        <textarea id="keterangan" name="keterangan"></textarea>
+        <div class="galat-field"></div>
+      </div>
+      <div class="kaki">
+        <button type="button" data-tutup>Batal</button>
+        <button type="submit" class="utama">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-detail">
+    <div class="isi">
+      <h2>Detail Barang</h2>
+      <div id="isi-detail"></div>
+      <div class="kaki"><button type="button" data-tutup>Tutup</button></div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/barang.js"></script>
+</body>
+</html>
